@@ -71,7 +71,9 @@ const Global: Collection = {
                   name: "submenuItem",
                   ui: {
                     optionComponent: (props, _internalSys) => {
-                      return props.title || _internalSys.path;
+                      return typeof props.title === "string"
+                        ? props.title
+                        : _internalSys.path;
                     },
                   },
 

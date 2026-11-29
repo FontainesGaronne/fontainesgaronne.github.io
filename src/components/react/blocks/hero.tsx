@@ -24,7 +24,7 @@ export const Hero = ({ data }: { data: PageBlocksHero }) => {
           </span>
         </h1>
       )}
-      {data.text.children.length > 0 && (
+      {data.text && data.text.children.length > 0 && (
         <div className="flex flex-col md:flex-row gap-6">
           <div className="flex flex-col">
             <div
@@ -37,7 +37,7 @@ export const Hero = ({ data }: { data: PageBlocksHero }) => {
         </div>
       )}
       <div className="flex flex-col md:flex-row gap-6">
-        {data.text2.children.length > 0 && (
+        {data.text2 && data.text2.children.length > 0 && (
           <div className="flex flex-col md:w-1/2">
             <div
               data-tina-field={tinaField(data, "text2")}
@@ -61,7 +61,7 @@ export const Hero = ({ data }: { data: PageBlocksHero }) => {
               id="map"
               className={cn(
                 "overflow-hidden rounded-lg grow h-80",
-                data.text2.children.length > 0 && "md:h-full"
+                !!data.text2?.children.length && "md:h-full"
               )}
             />
           </div>

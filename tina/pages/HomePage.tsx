@@ -26,25 +26,12 @@ const HomePage = (props: Props) => {
 
   const page = data.page;
 
-  const nextData: any =
-    data.page.blocks === null
-      ? {
-          ...data.page,
-          blocks: [
-            {
-              __typename: "PageBlocksContent",
-              body: data.page.body,
-            },
-          ],
-        }
-      : data.page;
-
   const events = props.events;
 
   return (
     <main className="grow max-w-7xl mx-auto px-6 py-4 sm:py-16 lg:py-24">
       <div className="flex flex-col gap-2 sm:gap-4 lg:gap-8">
-        <Blocks {...nextData} />
+        <Blocks {...page} />
       </div>
       {events.length > 0 && (
         <section className="sm:px-0 flex flex-wrap gap-x-10 gap-y-8 pt-8 sm:pt-16">
@@ -104,9 +91,6 @@ const HomePage = (props: Props) => {
           </div>
         </section>
       )}
-      <div data-tina-field={tinaField(page, "body")}>
-        <MarkdownParser content={page.body} />
-      </div>
     </main>
   );
 };

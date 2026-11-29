@@ -61,7 +61,7 @@ export default function MarkdownParser({
   content,
   enableLinks = true,
 }: {
-  content: Maybe<Scalars["JSON"]["output"]>;
+  content: Maybe<Scalars["RichText"]["output"]> | undefined;
   enableLinks?: boolean;
 }) {
   return (

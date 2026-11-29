@@ -88,7 +88,7 @@ export default function AdminBlogPost(props: Props) {
             </div>
           </div>
         )}
-        {post._body.children.length > 0 && (
+        {post._body && post._body.children.length > 0 && (
           <div
             data-tina-field={tinaField(post, "_body")}
             className="prose m-auto"
