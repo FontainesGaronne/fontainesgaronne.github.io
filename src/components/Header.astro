@@ -27,7 +27,7 @@ const menu = (header?.nav || [])
 		isActive:
 			getRelativeUrl(removeEndSlash(pathname)) ===
 			getRelativeUrl(link.href),
-		href: link?.href,
+		href: link?.href ?? undefined,
 		label: link?.label,
 	}));
 

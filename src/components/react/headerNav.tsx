@@ -10,8 +10,15 @@ import {
 import { useIsMobile } from "@/hooks/use-mobile";
 import { HeaderMobileNav } from "./headerMobileNav";
 import { ChevronDown } from "lucide-react";
+import type { HeaderData, HeaderMenuItem } from "./headerNavTypes";
 
-export default function HeaderNav({ header, menu }) {
+export default function HeaderNav({
+  header,
+  menu,
+}: {
+  header: HeaderData;
+  menu: HeaderMenuItem[];
+}) {
   const isMobile = useIsMobile();
 
   if (isMobile) {

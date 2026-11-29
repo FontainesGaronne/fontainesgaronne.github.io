@@ -1,7 +1,12 @@
 import { tinaField } from "tinacms/dist/react";
+import type { Template } from "tinacms";
+import type {
+  PageBlocksFeatures,
+  PageBlocksFeaturesItems,
+} from "../../../../tina/__generated__/types";
 import MarkdownParser from "@/components/react/MarkdownParser";
 
-export const Feature = ({ data }: { data: any }) => {
+export const Feature = ({ data }: { data: PageBlocksFeaturesItems }) => {
   return (
     <div
       data-tina-field={tinaField(data)}
@@ -27,12 +32,12 @@ export const Feature = ({ data }: { data: any }) => {
   );
 };
 
-export const Features = ({ data }: { data: any }) => {
+export const Features = ({ data }: { data: PageBlocksFeatures }) => {
   return (
     <section className="flex-1 relative transition duration-150 ease-out body-font sm:-mx-6 rounded-lg overflow-hidden text-gray-900 bg-gray-100">
       <div className="max-w-7xl mx-auto px-6 py-4 sm:py-16 lg:py-24 flex flex-wrap gap-x-10 gap-y-8 text-left">
         {data.items?.map((block, i) => {
-          return <Feature key={i} data={block} />;
+          return block ? <Feature key={i} data={block} /> : null;
         })}
       </div>
     </section>
@@ -49,7 +54,7 @@ const defaultFeature = {
   },
 };
 
-export const featureBlockSchema = {
+export const featureBlockSchema: Template = {
   name: "features",
   label: "Features",
   ui: {

@@ -38,7 +38,6 @@ const Page: Collection = {
       },
       templates: [
         heroBlockSchema,
-        // @ts-ignore
         featureBlockSchema,
         contentBlockSchema,
         contentHTMLBlockSchema,

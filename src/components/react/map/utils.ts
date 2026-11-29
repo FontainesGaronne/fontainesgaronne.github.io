@@ -1,4 +1,6 @@
-export function getBoundsFromCoordinates(coordinates) {
+import type { BBox } from "geojson";
+
+export function getBoundsFromCoordinates(coordinates: BBox) {
   const [minLng, minLat, maxLng, maxLat] = coordinates;
   return [
     [minLng, minLat],

@@ -2,8 +2,9 @@ import * as React from "react";
 import { cn } from "@/lib/utils";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { ChevronRight } from "lucide-react";
+import type { HeaderMenuItem } from "./headerNavTypes";
 
-export default function HeaderSubNav({ menu }) {
+export default function HeaderSubNav({ menu }: { menu: HeaderMenuItem }) {
   const isMobile = useIsMobile();
 
   if (isMobile) {
@@ -28,7 +29,7 @@ export default function HeaderSubNav({ menu }) {
             <span className="block font-medium ">{menu.label}</span>
           )}
         </li>
-        {menu.submenu.map((link, index) => (
+        {menu.submenu?.map((link, index) => (
           <React.Fragment key={`${link.label}-${link.href}`}>
             <li role="presentation" className="text-gray-300" aria-hidden>
               {index === 0 ? <ChevronRight /> : "|"}

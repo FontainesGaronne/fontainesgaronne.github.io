@@ -12,6 +12,7 @@ import { Button } from "../ui/button";
 import { Separator } from "../ui/separator";
 import { cn } from "@/lib/utils";
 import { X } from "lucide-react";
+import type { HeaderData, HeaderMenuItem } from "./headerNavTypes";
 
 const SIDEBAR_WIDTH_MOBILE = "18rem";
 const SIDEBAR_COOKIE_NAME = "sidebar_state";
@@ -22,8 +23,8 @@ export function HeaderMobileNav({
   header,
   ...props
 }: React.ComponentPropsWithRef<typeof Sheet> & {
-  header: any;
-  menu: any;
+  header: HeaderData;
+  menu: HeaderMenuItem[];
 }) {
   const defaultOpen =
     document.cookie
